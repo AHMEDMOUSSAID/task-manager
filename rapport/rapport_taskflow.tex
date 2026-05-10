@@ -1,0 +1,544 @@
+% ============================================================
+%  RAPPORT DE PROJET — TaskFlow
+%  Application Web de Gestion de Tâches
+%  Laravel 12 • PHP 8.2 • MySQL • Bootstrap 5
+% ============================================================
+\documentclass[12pt, a4paper]{report}
+
+% ----- Encodage et langue -----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+
+% ----- Mise en page -----
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ----- Polices -----
+\usepackage{lmodern}
+
+% ----- Couleurs -----
+\usepackage[table]{xcolor}
+\definecolor{bleuTaskFlow}{HTML}{2F5F8D}
+\definecolor{bleuClair}{HTML}{EBF0F7}
+\definecolor{gris}{HTML}{F5F5F5}
+\definecolor{vertOK}{HTML}{28A745}
+
+% ----- Images -----
+\usepackage{graphicx}
+\graphicspath{{images/}}
+
+% ----- Tableaux -----
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tabularx}
+
+% ----- Liens hypertexte -----
+\usepackage[colorlinks=true, linkcolor=bleuTaskFlow, urlcolor=bleuTaskFlow]{hyperref}
+
+% ----- Code source -----
+\usepackage{listings}
+\lstset{
+    basicstyle=\ttfamily\small,
+    backgroundcolor=\color{gris},
+    frame=single,
+    rulecolor=\color{bleuTaskFlow},
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b,
+    keywordstyle=\color{bleuTaskFlow}\bfseries,
+    commentstyle=\color{gray},
+    stringstyle=\color{vertOK},
+}
+
+% ----- En-tête / Pied de page -----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bleuTaskFlow}{\textbf{TaskFlow}} — Rapport de Projet}
+\fancyhead[R]{\small\thepage}
+\fancyfoot[C]{\small Mai 2026}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+% ----- Divers -----
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{float}
+
+% ============================================================
+%                    DÉBUT DU DOCUMENT
+% ============================================================
+\begin{document}
+
+% ============================================================
+%                    PAGE DE GARDE
+% ============================================================
+\begin{titlepage}
+    \begin{center}
+        \vspace*{0.5cm}
+
+        % ----- Logo de l'école -----
+        \includegraphics[width=5cm]{logo_ensa.png}
+
+        \vspace{0.5cm}
+
+        {\large\textbf{École Nationale des Sciences Appliquées d'Agadir}}
+
+        \vspace{1cm}
+
+        % ----- Bandeau TaskFlow -----
+        \begin{tikzpicture}
+            \fill[bleuTaskFlow, rounded corners=8pt] (0,0) rectangle (14,2.5);
+            \node[white] at (7,1.25) {\Huge\bfseries TaskFlow};
+        \end{tikzpicture}
+
+        \vspace{1cm}
+
+        {\LARGE\bfseries Rapport de Projet}\\[0.5cm]
+        {\Large Application Web de Gestion de Tâches}
+
+        \vspace{2cm}
+
+        % ----- Informations personnelles -----
+        \begin{tikzpicture}
+            \fill[bleuClair, rounded corners=6pt] (0,0) rectangle (10,4);
+            \node[text width=9cm, align=center] at (5,2) {
+                {\large\bfseries Réalisé par :}\\[0.3cm]
+                Moussaid Ahmed\\[0.2cm]
+                Filière : SICN1\\[0.2cm]
+                Encadré par : Mme Bnider Zahra
+            };
+        \end{tikzpicture}
+
+        \vfill
+
+        {\large Année universitaire 2025 — 2026}
+
+    \end{center}
+\end{titlepage}
+
+% ============================================================
+%                    TABLE DES MATIÈRES
+% ============================================================
+\tableofcontents
+\newpage
+
+% ============================================================
+%              CHAPITRE 1 : INTRODUCTION
+% ============================================================
+\chapter{Introduction}
+
+\section{Contexte du projet}
+
+\textbf{TaskFlow} est une application web de gestion de tâches personnelles développée dans le cadre d'un projet académique. L'objectif principal est de permettre à chaque utilisateur inscrit de gérer efficacement ses tâches quotidiennes via une interface web moderne et intuitive.
+
+L'application est construite avec le framework \textbf{Laravel 12} en suivant l'architecture \textbf{MVC} (Modèle–Vue–Contrôleur), ce qui garantit une séparation claire des responsabilités et une maintenance facilitée du code.
+
+\section{Objectifs du projet}
+
+L'application répond aux objectifs suivants :
+
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{bleuClair}{white}
+    \begin{tabularx}{\textwidth}{c l X}
+        \toprule
+        \textbf{\#} & \textbf{Objectif} & \textbf{Description} \\
+        \midrule
+        1 & Authentification   & Système d'inscription et de connexion sécurisé \\
+        2 & Gestion CRUD       & Créer, lire, modifier et supprimer des tâches \\
+        3 & Suivi de statut    & Marquer les tâches comme « Pending » ou « Completed » \\
+        4 & Deadline           & Assigner une date limite à chaque tâche \\
+        5 & Tableau de bord    & Visualiser les statistiques (total, en cours, terminées) \\
+        6 & Sécurité           & Chaque utilisateur ne voit que ses propres tâches \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Objectifs du projet TaskFlow}
+\end{table}
+
+\section{Fonctionnalités principales}
+
+\begin{itemize}[leftmargin=2cm]
+    \item[\textcolor{vertOK}{\textbullet}] \textbf{Inscription} avec prénom, nom, email, mot de passe et spécialité
+    \item[\textcolor{vertOK}{\textbullet}] \textbf{Connexion / Déconnexion} sécurisée avec gestion de sessions
+    \item[\textcolor{vertOK}{\textbullet}] \textbf{Dashboard} affichant les statistiques en temps réel
+    \item[\textcolor{vertOK}{\textbullet}] \textbf{Liste des tâches} avec tableau responsive et badges de statut
+    \item[\textcolor{vertOK}{\textbullet}] \textbf{Création / Modification / Suppression} de tâches avec validation
+    \item[\textcolor{vertOK}{\textbullet}] \textbf{Protection des routes} : seuls les utilisateurs authentifiés accèdent aux tâches
+\end{itemize}
+
+
+% ============================================================
+%        CHAPITRE 2 : BASE DE DONNÉES (MCD / MLD)
+% ============================================================
+\chapter{Base de données}
+
+\section{Modèle Conceptuel de Données (MCD)}
+
+Le MCD représente les entités et les associations du système :
+
+\begin{figure}[H]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        entity/.style={rectangle, draw=bleuTaskFlow, fill=bleuClair, thick, minimum width=3cm, minimum height=0.8cm, font=\bfseries},
+        attribute/.style={rectangle, draw=gray, fill=gris, minimum width=2.8cm, minimum height=0.5cm, font=\small\ttfamily},
+        relation/.style={diamond, draw=bleuTaskFlow, fill=bleuTaskFlow!20, thick, minimum width=1.5cm, aspect=2, font=\bfseries\small},
+    ]
+        % Entité USER
+        \node[entity] (user) at (0, 0) {USER};
+        \node[attribute] (uid) at (-3, 1.2) {id (PK)};
+        \node[attribute] (ufname) at (-3, 0.5) {fname};
+        \node[attribute] (ulname) at (-3, -0.2) {lname};
+        \node[attribute] (uemail) at (-3, -0.9) {email (UNIQUE)};
+        \node[attribute] (upass) at (-3, -1.6) {password};
+        \node[attribute] (uspec) at (-3, -2.3) {specialite};
+
+        % Relation
+        \node[relation] (rel) at (4, 0) {possède};
+
+        % Entité TASK
+        \node[entity] (task) at (8, 0) {TASK};
+        \node[attribute] (tid) at (11, 1.2) {id (PK)};
+        \node[attribute] (tuid) at (11, 0.5) {user\_id (FK)};
+        \node[attribute] (ttitle) at (11, -0.2) {title};
+        \node[attribute] (tdesc) at (11, -0.9) {description};
+        \node[attribute] (tstat) at (11, -1.6) {status};
+        \node[attribute] (tdead) at (11, -2.3) {deadline};
+
+        % Liens
+        \draw[thick, -] (user) -- node[above] {1,N} (rel);
+        \draw[thick, -] (rel) -- node[above] {1,1} (task);
+
+        \draw[gray] (user) -- (uid);
+        \draw[gray] (user) -- (ufname);
+        \draw[gray] (user) -- (ulname);
+        \draw[gray] (user) -- (uemail);
+        \draw[gray] (user) -- (upass);
+        \draw[gray] (user) -- (uspec);
+
+        \draw[gray] (task) -- (tid);
+        \draw[gray] (task) -- (tuid);
+        \draw[gray] (task) -- (ttitle);
+        \draw[gray] (task) -- (tdesc);
+        \draw[gray] (task) -- (tstat);
+        \draw[gray] (task) -- (tdead);
+    \end{tikzpicture}%
+    }% fin resizebox
+    \caption{Modèle Conceptuel de Données (MCD)}
+\end{figure}
+
+\textbf{Cardinalités :}
+\begin{itemize}
+    \item Un \textbf{utilisateur} peut avoir \textbf{0 ou plusieurs} tâches (1,N)
+    \item Une \textbf{tâche} appartient à \textbf{un seul} utilisateur (1,1)
+\end{itemize}
+
+
+\section{Modèle Logique de Données (MLD)}
+
+Le MLD traduit le MCD en tables relationnelles concrètes.
+
+\subsection{Table \texttt{users}}
+
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{bleuClair}{white}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Colonne} & \textbf{Type} & \textbf{Contraintes} \\
+        \midrule
+        \texttt{id}                & BIGINT (auto-increment) & \textbf{PRIMARY KEY} \\
+        \texttt{fname}             & VARCHAR(255)            & NOT NULL \\
+        \texttt{lname}             & VARCHAR(255)            & NOT NULL \\
+        \texttt{email}             & VARCHAR(255)            & NOT NULL, \textbf{UNIQUE} \\
+        \texttt{password}          & VARCHAR(255)            & NOT NULL \\
+        \texttt{specialite}        & VARCHAR(255)            & NOT NULL \\
+        \texttt{email\_verified\_at} & TIMESTAMP             & NULLABLE \\
+        \texttt{remember\_token}    & VARCHAR(100)           & NULLABLE \\
+        \texttt{created\_at}        & TIMESTAMP              & NULLABLE \\
+        \texttt{updated\_at}        & TIMESTAMP              & NULLABLE \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Structure de la table \texttt{users}}
+\end{table}
+
+\subsection{Table \texttt{tasks}}
+
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{bleuClair}{white}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Colonne} & \textbf{Type} & \textbf{Contraintes} \\
+        \midrule
+        \texttt{id}          & BIGINT (auto-increment) & \textbf{PRIMARY KEY} \\
+        \texttt{user\_id}    & BIGINT UNSIGNED         & \textbf{FOREIGN KEY} $\rightarrow$ \texttt{users(id)}, ON DELETE CASCADE \\
+        \texttt{title}       & VARCHAR(255)            & NOT NULL \\
+        \texttt{description} & TEXT                    & NULLABLE \\
+        \texttt{status}      & ENUM('pending','completed') & DEFAULT 'pending' \\
+        \texttt{deadline}    & DATE                    & NULLABLE \\
+        \texttt{created\_at} & TIMESTAMP               & NULLABLE \\
+        \texttt{updated\_at} & TIMESTAMP               & NULLABLE \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Structure de la table \texttt{tasks}}
+\end{table}
+
+\subsection{Schéma relationnel}
+
+\begin{center}
+\fbox{
+    \parbox{0.85\textwidth}{
+        \centering
+        \textbf{users} (\underline{id}, fname, lname, email, password, specialite, email\_verified\_at, remember\_token, created\_at, updated\_at)\\[0.3cm]
+        \textbf{tasks} (\underline{id}, \#user\_id, title, description, status, deadline, created\_at, updated\_at)\\[0.3cm]
+        \textit{Contrainte :} tasks.user\_id $\rightarrow$ users.id (ON DELETE CASCADE)
+    }
+}
+\end{center}
+
+
+% ============================================================
+%          CHAPITRE 3 : LES OUTILS UTILISÉS
+% ============================================================
+\chapter{Les outils utilisés}
+
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{bleuClair}{white}
+    \begin{tabularx}{\textwidth}{l l X}
+        \toprule
+        \textbf{Outil} & \textbf{Catégorie} & \textbf{Rôle} \\
+        \midrule
+        HTML5      & Frontend  & Langage de structuration des pages web \\
+        CSS3       & Frontend  & Mise en forme et stylisation des pages \\
+        JavaScript & Frontend  & Langage de programmation côté client \\
+        Bootstrap  & Frontend  & Framework CSS pour un design responsive \\
+        PHP        & Backend   & Langage de programmation côté serveur \\
+        Laravel    & Backend   & Framework PHP basé sur l'architecture MVC \\
+        MySQL      & Base de données & Système de gestion de base de données relationnelle \\
+        VS Code    & Outil     & Éditeur de code source \\
+        XAMPP      & Outil     & Serveur local (Apache + MySQL + PHP) \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Les outils utilisés dans le projet}
+\end{table}
+
+
+% ============================================================
+%       CHAPITRE 4 : ARCHITECTURE DU PROJET (MVC)
+% ============================================================
+\chapter{Architecture du projet (MVC)}
+
+\section{Le pattern MVC}
+
+L'application suit le patron de conception \textbf{Modèle–Vue–Contrôleur} (MVC) :
+
+\begin{itemize}
+    \item \textbf{Modèle (Model)} : représente les données et la logique métier (\texttt{User}, \texttt{Task})
+    \item \textbf{Vue (View)} : gère l'affichage HTML via les templates Blade
+    \item \textbf{Contrôleur (Controller)} : traite les requêtes HTTP et coordonne modèle et vue
+\end{itemize}
+
+\section{Structure des fichiers clés}
+
+\begin{lstlisting}[language={}, caption={Arborescence du projet}]
+project1/
+|-- app/
+|   |-- Http/Controllers/
+|   |   |-- AuthController.php        (Authentification)
+|   |   |-- TaskController.php        (Gestion CRUD des taches)
+|   |-- Models/
+|       |-- User.php                  (Modele utilisateur)
+|       |-- Task.php                  (Modele tache)
+|-- database/migrations/
+|   |-- create_users_table.php        (Migration table users)
+|   |-- create_tasks_table.php        (Migration table tasks)
+|-- resources/views/
+|   |-- layouts/app.blade.php         (Layout principal)
+|   |-- auth/
+|   |   |-- login.blade.php           (Page de connexion)
+|   |   |-- register.blade.php        (Page d'inscription)
+|   |-- dashboard.blade.php           (Tableau de bord)
+|   |-- tasks/
+|       |-- index.blade.php           (Liste des taches)
+|       |-- create.blade.php          (Formulaire de creation)
+|       |-- edit.blade.php            (Formulaire de modification)
+|-- routes/web.php                    (Definition des routes)
+\end{lstlisting}
+
+\section{Routes de l'application}
+
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{bleuClair}{white}
+    \small
+    \begin{tabularx}{\textwidth}{l l X l}
+        \toprule
+        \textbf{Méthode} & \textbf{URI} & \textbf{Action} & \textbf{Middleware} \\
+        \midrule
+        GET    & \texttt{/}                   & Page d'accueil                  & — \\
+        GET    & \texttt{/login}              & Afficher formulaire de connexion & guest \\
+        POST   & \texttt{/login}              & Traiter la connexion            & guest \\
+        GET    & \texttt{/register}           & Afficher formulaire d'inscription & guest \\
+        POST   & \texttt{/register}           & Traiter l'inscription           & guest \\
+        POST   & \texttt{/logout}             & Déconnexion                     & auth \\
+        GET    & \texttt{/dashboard}          & Tableau de bord                 & auth \\
+        GET    & \texttt{/tasks}              & Liste des tâches                & auth \\
+        GET    & \texttt{/tasks/create}       & Formulaire de création          & auth \\
+        POST   & \texttt{/tasks}              & Enregistrer une tâche           & auth \\
+        GET    & \texttt{/tasks/\{task\}/edit} & Formulaire de modification      & auth \\
+        PUT    & \texttt{/tasks/\{task\}}      & Mettre à jour une tâche         & auth \\
+        DELETE & \texttt{/tasks/\{task\}}      & Supprimer une tâche             & auth \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Table des routes de l'application}
+\end{table}
+
+\section{Relations Eloquent}
+
+\begin{lstlisting}[language=PHP, caption={Relations entre les modèles}]
+// User.php -- Un utilisateur a plusieurs taches
+public function tasks()
+{
+    return $this->hasMany(Task::class);
+}
+
+// Task.php -- Une tache appartient a un utilisateur
+public function user()
+{
+    return $this->belongsTo(User::class);
+}
+\end{lstlisting}
+
+
+% ============================================================
+%       CHAPITRE 5 : CAPTURES D'ÉCRAN DU SITE
+% ============================================================
+\chapter{Captures d'écran du site}
+
+\section{Page de Connexion (Login)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{login.png}
+    \caption{Page de connexion — TaskFlow}
+\end{figure}
+
+La page de connexion permet aux utilisateurs existants de s'authentifier en saisissant leur \textbf{email} et \textbf{mot de passe}. Un lien vers la page d'inscription est disponible pour les nouveaux utilisateurs.
+
+
+\section{Page d'Inscription (Register)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{register.png}
+    \caption{Page d'inscription — TaskFlow}
+\end{figure}
+
+Le formulaire d'inscription collecte les informations suivantes :
+\begin{itemize}
+    \item \textbf{Prénom} et \textbf{Nom} (sur une même ligne)
+    \item \textbf{Adresse email} (unique dans la base de données)
+    \item \textbf{Mot de passe} (minimum 8 caractères)
+    \item \textbf{Spécialité} de l'utilisateur
+\end{itemize}
+
+
+\section{Tableau de Bord (Dashboard)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{dashboard.png}
+    \caption{Tableau de bord — TaskFlow}
+\end{figure}
+
+Le tableau de bord affiche un message de bienvenue personnalisé et trois \textbf{cartes statistiques} :
+\begin{itemize}
+    \item \textbf{Total Tasks} — nombre total de tâches
+    \item \textbf{Pending Tasks} — tâches en attente
+    \item \textbf{Completed Tasks} — tâches terminées (affiché en vert)
+\end{itemize}
+
+
+\section{Liste des Tâches (My Tasks)}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{tasks_list.png}
+    \caption{Liste des tâches — TaskFlow}
+\end{figure}
+
+La page affiche toutes les tâches de l'utilisateur dans un \textbf{tableau responsive} avec les colonnes : Title, Description, Status (badge coloré), Deadline et Actions (Modifier / Supprimer).
+
+
+\section{Formulaire de Création de Tâche}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{create_task.png}
+    \caption{Formulaire de création de tâche — TaskFlow}
+\end{figure}
+
+Le formulaire de création permet de renseigner le titre (obligatoire), la description, le statut et la date limite de la tâche.
+
+
+% ============================================================
+%    CHAPITRE 6 : CONCLUSION & DIFFICULTÉS RENCONTRÉES
+% ============================================================
+\chapter{Conclusion et Difficultés rencontrées}
+
+\section{Conclusion}
+
+Le projet \textbf{TaskFlow} a été mené à bien avec succès. L'application offre une solution complète de gestion de tâches personnelles :
+
+\begin{itemize}
+    \item[\textcolor{vertOK}{$\checkmark$}] \textbf{Authentification sécurisée} — Inscription, connexion et déconnexion avec hachage Bcrypt
+    \item[\textcolor{vertOK}{$\checkmark$}] \textbf{CRUD complet} — Création, lecture, modification et suppression de tâches
+    \item[\textcolor{vertOK}{$\checkmark$}] \textbf{Interface responsive} — Design adaptatif grâce à Bootstrap 5
+    \item[\textcolor{vertOK}{$\checkmark$}] \textbf{Tableau de bord interactif} — Statistiques en temps réel
+    \item[\textcolor{vertOK}{$\checkmark$}] \textbf{Sécurité des données} — Chaque utilisateur n'accède qu'à ses propres tâches
+    \item[\textcolor{vertOK}{$\checkmark$}] \textbf{Validation des données} — Contrôle côté serveur de toutes les entrées
+\end{itemize}
+
+Ce projet a permis de mettre en pratique les concepts fondamentaux du développement web avec le framework \textbf{Laravel} et l'architecture \textbf{MVC}.
+
+\section{Difficultés rencontrées}
+
+\begin{table}[H]
+    \centering
+    \rowcolors{2}{bleuClair}{white}
+    \small
+    \begin{tabularx}{\textwidth}{c X X}
+        \toprule
+        \textbf{\#} & \textbf{Difficulté} & \textbf{Solution apportée} \\
+        \midrule
+        1 & \textbf{Connexion MySQL} — Erreur « Aucune connexion n'a pu être établie car l'ordinateur cible l'a expressément refusée » & Vérification du port MySQL (3307 au lieu de 3306) et démarrage du service dans XAMPP \\
+        2 & \textbf{Configuration .env} — Doublon de la variable \texttt{DB\_DATABASE} & Suppression du doublon et conservation d'une seule valeur \\
+        3 & \textbf{Protection des routes} — Empêcher l'accès aux tâches d'autres utilisateurs & Vérification \texttt{\$task->user\_id !== Auth::id()} dans le contrôleur \\
+        4 & \textbf{Sessions} — Configuration du driver avec la BDD & Migration de la table \texttt{sessions} et config \texttt{SESSION\_DRIVER=database} \\
+        5 & \textbf{Design responsive} — Adaptation aux différentes tailles d'écran & Utilisation du système de grille Bootstrap 5 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Difficultés rencontrées et solutions}
+\end{table}
+
+\section{Perspectives d'amélioration}
+
+Pour aller plus loin, les améliorations suivantes pourraient être envisagées :
+
+\begin{enumerate}
+    \item \textbf{Recherche et filtrage} — Ajouter une barre de recherche et des filtres par statut/deadline
+    \item \textbf{Notifications par email} — Alerter l'utilisateur avant l'expiration d'une deadline
+    \item \textbf{Gestion d'équipes} — Permettre le partage de tâches entre utilisateurs
+    \item \textbf{Graphiques statistiques} — Intégrer des graphiques (Chart.js) au dashboard
+    \item \textbf{API REST} — Développer une API pour une future application mobile
+    \item \textbf{Rôles utilisateurs} — Ajouter un système de rôles (admin / utilisateur)
+\end{enumerate}
+
+\end{document}
